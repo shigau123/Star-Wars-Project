@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # SwapiApp
 
 Download the zip and extract it.
@@ -33,3 +34,6 @@ Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To u
 ## Further help
 
 To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+=======
+# Star-Wars-Project
+>>>>>>> 5e922c1b1d2108f5a01f9fb3a89bb42b0b6f0515
