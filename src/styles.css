@@ -1,1 +1,9 @@
-/* You can add global styles to this file, and also import other style files */
+/* global styles */
+body { margin:0; font-family: Arial, sans-serif; background:#f0f0f0; }
+.header-bar { background: #1E8D73; color: #fff; padding: 18px 24px; display:flex; justify-content:space-between; align-items:center; }
+.header-title { font-size:26px; font-weight:700; }
+.header-sub { font-size:13px; letter-spacing:1px; opacity:0.95; }
+/* container */
+.app-container { max-width:1100px; margin:18px auto; }
+/* helper */
+.card { background:#fff; border-radius:6px; box-shadow: 0 2px 6px rgba(0,0,0,0.08); padding:14px; }

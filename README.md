@@ -1,6 +1,14 @@
 # SwapiApp
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 18.2.19.
+Download the zip and extract it.
+
+In the project folder run:
+
+npm install
+
+npm start
+
+ng serve --proxy-config proxy.conf.json
 
 ## Development server
 

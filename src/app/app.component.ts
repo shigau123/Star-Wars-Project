@@ -1,13 +1,14 @@
 import { Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
-
 @Component({
   selector: 'app-root',
-  standalone: true,
-  imports: [RouterOutlet],
-  templateUrl: './app.component.html',
-  styleUrl: './app.component.css'
+  template: `
+    <div class="header-bar">
+      <div class="header-title">STAR WARS</div>
+      <div class="header-sub">THE SWAPI PROJECT</div>
+    </div>
+    <div class="app-container">
+      <router-outlet></router-outlet>
+    </div>
+  `
 })
-export class AppComponent {
-  title = 'swapi-app';
-}
+export class AppComponent { }

@@ -1,0 +1,46 @@
+<div *ngIf="loading" class="card">Loading...</div>
+
+<div *ngIf="!loading && person" class="detail-layout card">
+  <div class="left-col">
+    <div class="avatar">
+      <img src="https://gimgs2.nohat.cc/thumb/f/350/person-icons-person-icon--m2i8m2A0K9H7N4m2.jpg" alt="">
+    </div>
+    <h2>{{person.name}}</h2>
+    <ul class="info-list">
+      <li><strong>Gender:</strong> {{person.gender}}</li>
+      <li><strong>Height:</strong> {{person.height}} cm</li>
+      <li><strong>Mass:</strong> {{person.mass}} kg</li>
+      <li><strong>Hair Color:</strong> {{person.hair_color}}</li>
+      <li><strong>Eye Color:</strong> {{person.eye_color}}</li>
+      <li><strong>Skin Color:</strong> {{person.skin_color}}</li>
+      <li><strong>Planet:</strong> {{person.homeworldName || 'Unknown'}}</li>
+      <li><strong>Species:</strong> {{person.speciesNames.join(', ') || 'Unknown'}}</li>
+    </ul>
+    <button class="btn btn-search mt-2 w-100" (click)="goBack()">Back</button>
+  </div>
+  <div class="right-col">
+    <div class="section">
+      <div class="section-title">FILMS</div>
+      <div class="section-body">
+        <div *ngFor="let f of person.filmTitles" class="item">{{f}}</div>
+        <div *ngIf="person.filmTitles.length===0">No films</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">VEHICLES</div>
+      <div class="section-body">
+        <div *ngFor="let v of person.vehicleNames" class="item">{{v}}</div>
+        <div *ngIf="person.vehicleNames.length===0">No vehicles</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">STARSHIPS</div>
+      <div class="section-body">
+        <div *ngFor="let s of person.starshipNames" class="item">{{s}}</div>
+        <div *ngIf="person.starshipNames.length===0">No starships</div>
+      </div>
+    </div>
+  </div>
+</div>

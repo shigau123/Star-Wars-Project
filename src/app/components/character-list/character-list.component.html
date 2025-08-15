@@ -1,0 +1,81 @@
+<div class="layout" *ngIf="!loading">
+  <div class="sidebar card">
+    <h3 class="filter-title">FILTERS</h3>
+
+    <div class="form-row">
+      <label>Movie</label>
+      <select class="select" [(ngModel)]="selectedMovie">
+        <option value="">All</option>
+        <option *ngFor="let m of movies" [value]="m.title">{{m.title}}</option>
+      </select>
+    </div>
+
+    <div class="form-row">
+      <label>Species</label>
+      <select class="select" [(ngModel)]="selectedSpecies">
+        <option value="">All</option>
+        <option *ngFor="let s of speciesList" [value]="s.name">{{s.name}}</option>
+      </select>
+    </div>
+
+    <div class="form-row">
+      <label>Vehicle</label>
+      <select class="select" [(ngModel)]="selectedVehicle">
+        <option value="">All</option>
+        <option *ngFor="let v of vehicles" [value]="v.name">{{v.name}}</option>
+      </select>
+    </div>
+
+    <div class="form-row">
+      <label>Starship</label>
+      <select class="select" [(ngModel)]="selectedStarship">
+        <option value="">All</option>
+        <option *ngFor="let s of starships" [value]="s.name">{{s.name}}</option>
+      </select>
+    </div>
+
+    <div class="form-row">
+      <label>Birth Year</label>
+      <select class="select" [(ngModel)]="selectedBirthYear">
+        <option value="">All</option>
+        <option *ngFor="let b of birthYears" [value]="b">{{b}}</option>
+      </select>
+    </div>
+
+    <div class="form-row">
+      <button class="btn-search" (click)="search()">SEARCH</button>
+    </div>
+  </div>
+
+  <div class="main card">
+    <div class="table-wrap">
+      <table class="result-table">
+        <thead>
+          <tr>
+            <th style="width:60px">Sl No.</th>
+            <th>Character Name</th>
+            <th>Species</th>
+            <th style="width:120px">Birth Year</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let c of paged; let i = index" (click)="openDetail(c)">
+            <td class="center">{{ (page-1)*pageSize + i + 1 }}</td>
+            <td>{{c.name}}</td>
+            <td>{{c.speciesNames.join(', ') || 'Unknown'}}</td>
+            <td class="center">{{c.birth_year}}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="pagination">
+      <button class="pg" (click)="prev()">Prev</button>
+      <button class="pg num" *ngFor="let n of [].constructor(totalPages); let idx = index" (click)="goToPage(idx+1)"
+        [class.active]="(idx+1)===page">{{idx+1}}</button>
+      <button class="pg" (click)="next()">Next</button>
+    </div>
+  </div>
+</div>
+
+<div *ngIf="loading" class="loading card">Loading data...</div>
